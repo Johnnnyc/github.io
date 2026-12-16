@@ -1,1321 +1,910 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>炫酷科技个人网站</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #0a0a0a;
-            color: #ffffff;
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
-
-        /* 背景效果 */
-        .bg-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            overflow: hidden;
-        }
-
-        .bg-grid {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: 
-                linear-gradient(rgba(0, 240, 255, 0.1) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 240, 255, 0.1) 1px, transparent 1px);
-            background-size: 50px 50px;
-            animation: gridMove 20s linear infinite;
-        }
-
-        @keyframes gridMove {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(50px, 50px); }
-        }
-
-        .bg-glow {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 800px;
-            height: 800px;
-            background: radial-gradient(circle, rgba(0, 240, 255, 0.1) 0%, transparent 70%);
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
-            animation: glowPulse 4s ease-in-out infinite alternate;
-        }
-
-        @keyframes glowPulse {
-            0% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
-            100% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.5; }
-        }
-
-        /* 导航栏 */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            background: rgba(10, 10, 10, 0.8);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(0, 240, 255, 0.2);
-            padding: 1rem 0;
-            transition: all 0.3s ease;
-        }
-
-        nav {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #00f0ff;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-        }
-
-        .logo span {
-            color: #ffffff;
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        .nav-links a {
-            color: #ffffff;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s ease;
-            position: relative;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: #00f0ff;
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: #00f0ff;
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        /* 英雄区域 */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            position: relative;
-            padding: 0 2rem;
-        }
-
-        .hero-content {
-            max-width: 800px;
-            z-index: 1;
-        }
-
-        .hero h1 {
-            font-size: 4rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            background: linear-gradient(45deg, #ffffff, #00f0ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: textGlow 3s ease-in-out infinite alternate;
-        }
-
-        @keyframes textGlow {
-            0% { filter: drop-shadow(0 0 5px rgba(0, 240, 255, 0.5)); }
-            100% { filter: drop-shadow(0 0 20px rgba(0, 240, 255, 0.8)); }
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            color: rgba(255, 255, 255, 0.8);
-            margin-bottom: 2rem;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 0.8rem 2rem;
-            border: none;
-            border-radius: 50px;
-            font-weight: 600;
-            text-decoration: none;
-            display: inline-block;
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-
-        .btn-primary {
-            background: linear-gradient(45deg, #00f0ff, #0080ff);
-            color: #0a0a0a;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0, 240, 255, 0.3);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: #00f0ff;
-            border: 2px solid #00f0ff;
-        }
-
-        .btn-secondary:hover {
-            background: rgba(0, 240, 255, 0.1);
-            transform: translateY(-3px);
-        }
-
-        /* 关于我 */
-        .about {
-            padding: 5rem 2rem;
-            background: rgba(10, 10, 10, 0.8);
-            backdrop-filter: blur(10px);
-            border-top: 1px solid rgba(0, 240, 255, 0.2);
-            border-bottom: 1px solid rgba(0, 240, 255, 0.2);
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 3rem;
-            color: #00f0ff;
-            position: relative;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100px;
-            height: 3px;
-            background: linear-gradient(45deg, #00f0ff, #0080ff);
-        }
-
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .about-text {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: rgba(255, 255, 255, 0.8);
-        }
-
-        .about-text h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: #00f0ff;
-        }
-
-        .about-skills {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1rem;
-            margin-top: 2rem;
-        }
-
-        .skill {
-            background: rgba(0, 240, 255, 0.1);
-            padding: 1rem;
-            border-radius: 8px;
-            text-align: center;
-            transition: all 0.3s ease;
-        }
-
-        .skill:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0, 240, 255, 0.2);
-        }
-
-        .skill i {
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
-            color: #00f0ff;
-        }
-
-        /* 项目 */
-        .projects {
-            padding: 5rem 2rem;
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .project-card {
-            background: rgba(10, 10, 10, 0.8);
-            border: 1px solid rgba(0, 240, 255, 0.2);
-            border-radius: 10px;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(10px);
-        }
-
-        .project-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0, 240, 255, 0.2);
-            border-color: #00f0ff;
-        }
-
-        .project-image {
-            height: 200px;
-            background: linear-gradient(45deg, #00f0ff, #0080ff);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-            color: #0a0a0a;
-        }
-
-        .project-content {
-            padding: 1.5rem;
-        }
-
-        .project-content h3 {
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-            color: #00f0ff;
-        }
-
-        .project-content p {
-            color: rgba(255, 255, 255, 0.8);
-            margin-bottom: 1rem;
-        }
-
-        .small-text {
-            font-size: 0.8rem;
-            color: rgba(0, 240, 255, 0.7);
-            margin-top: -0.5rem;
-        }
-
-        /* 联系我 */
-        .contact {
-            padding: 5rem 2rem;
-            background: rgba(10, 10, 10, 0.8);
-            backdrop-filter: blur(10px);
-            border-top: 1px solid rgba(0, 240, 255, 0.2);
-        }
-
-        .contact-form {
-            max-width: 600px;
-            margin: 3rem auto 0;
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            color: #00f0ff;
-            font-weight: 500;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 1rem;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(0, 240, 255, 0.2);
-            border-radius: 8px;
-            color: #ffffff;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: #00f0ff;
-            box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 150px;
-        }
-
-        /* 页脚 */
-        footer {
-            padding: 3rem 2rem;
-            background: rgba(0, 0, 0, 0.8);
-            border-top: 1px solid rgba(0, 240, 255, 0.2);
-            text-align: center;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .social-links a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: rgba(0, 240, 255, 0.1);
-            color: #00f0ff;
-            font-size: 1.2rem;
-            transition: all 0.3s ease;
-        }
-
-        .social-links a:hover {
-            transform: translateY(-5px);
-            background: #00f0ff;
-            color: #0a0a0a;
-            box-shadow: 0 10px 20px rgba(0, 240, 255, 0.3);
-        }
-
-        .footer-text {
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 0.9rem;
-        }
-
-
-
-        /* 响应式设计 */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-
-            header {
-                padding: 0.8rem 0;
-            }
-
-            nav {
-                padding: 0 1rem;
-            }
-
-            .logo {
-                font-size: 1.2rem;
-            }
-
-            .ping-time {
-                font-size: 0.7rem;
-            }
-
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .hero-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .about-content {
-                grid-template-columns: 1fr;
-            }
-
-            .about-skills {
-                grid-template-columns: 1fr;
-            }
-
-            /* 传感器数据卡片调整为一排显示 */
-            #sensor-data .projects-grid {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 8px;
-            }
-
-            /* 其他项目卡片保持单列 */
-            #projects .projects-grid {
-                grid-template-columns: 1fr;
-            }
-
-            /* 传感器卡片样式调整 */
-            #sensor-data .project-card {
-                padding: 6px;
-            }
-
-            #sensor-data .project-card .project-image {
-                height: 70px;
-                font-size: 1.8rem;
-            }
-
-            #sensor-data .project-card .project-content {
-                padding: 8px;
-            }
-
-            #sensor-data .project-card .project-content h3 {
-                font-size: 0.8rem;
-                margin-bottom: 4px;
-            }
-
-            #sensor-data .project-card .project-content p {
-                font-size: 0.7rem;
-                margin-bottom: 4px;
-            }
-
-            #sensor-data .project-card .project-content .small-text {
-                font-size: 0.6rem;
-            }
-
-            /* 图表响应式调整 */
-            #data-visualization .project-card {
-                padding: 8px;
-                margin-bottom: 15px;
-                border-radius: 8px;
-            }
-
-            #data-visualization .project-card h3 {
-                font-size: 0.9rem;
-                margin-bottom: 8px;
-                text-align: center;
-                color: #00f0ff;
-            }
-
-            #data-visualization .project-card > div {
-                height: 180px;
-            }
-        }
-
-        /* 小屏幕设备（小于 480px） */
-        @media (max-width: 480px) {
-            .logo {
-                font-size: 1rem;
-            }
-
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .hero p {
-                font-size: 1rem;
-            }
-
-            .section-title {
-                font-size: 2rem;
-            }
-
-            /* 传感器数据卡片进一步调整 */
-            #sensor-data .projects-grid {
-                gap: 6px;
-            }
-
-            #sensor-data .project-card .project-content h3 {
-                font-size: 0.7rem;
-            }
-
-            #sensor-data .project-card .project-content p {
-                font-size: 0.6rem;
-            }
-
-            #sensor-data .project-card .project-content .small-text {
-                font-size: 0.5rem;
-            }
-
-            /* 图表进一步调整 */
-            #data-visualization .project-card {
-                padding: 6px;
-                margin-bottom: 10px;
-            }
-
-            #data-visualization .project-card > div {
-                height: 150px;
-            }
-
-            /* 图表标题进一步调整 */
-            #data-visualization .project-card h3 {
-                font-size: 0.8rem;
-                margin-bottom: 6px;
-            }
-            
-            /* 图表坐标轴和标签调整 */
-            #data-visualization canvas {
-                max-width: 100%;
-                height: auto !important;
-            }
-        }
-        
-        /* 华为P30 Pro等中等屏幕设备（480px - 768px） */
-        @media (min-width: 481px) and (max-width: 768px) {
-            /* 图表调整 */
-            #data-visualization .project-card {
-                padding: 10px;
-                margin-bottom: 15px;
-            }
-
-            #data-visualization .project-card > div {
-                height: 200px;
-            }
-
-            #data-visualization .project-card h3 {
-                font-size: 1rem;
-                margin-bottom: 8px;
-            }
-            
-            /* 图表坐标轴和标签调整 */
-            #data-visualization canvas {
-                max-width: 100%;
-                height: auto !important;
-            }
-        }
-
-        /* 滚动动画 */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    </style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- MQTT SDK -->
-    <script src="https://unpkg.com/mqtt@3.0.0/dist/mqtt.min.js"></script>
-    <!-- Firebase SDK v8 -->
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-analytics.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
-    <!-- Chart.js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Johnnny | 焊装车间数字化转型工程师</title>
+<meta name="description" content="焊装车间数字化转型工程师。从 PLC / 机器人底层到上位机、数据库与 Web 可视化，全链路落地设备状态监测、手工焊焊道监测、AI 视觉防错与焊接工艺参数监控。">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{
+  --bg:#07090d; --bg-soft:#0b0f15; --panel:rgba(18,24,33,.72); --panel-2:rgba(22,29,39,.92);
+  --line:rgba(120,160,190,.16); --line-hi:rgba(0,240,255,.32);
+  --accent:#00f0ff; --accent2:#4d8cff; --ok:#34d399; --warn:#fbbf24; --ng:#f87171;
+  --text:#e8eef5; --muted:#93a1b3; --muted2:#6b7a8c; --radius:14px; --maxw:1180px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+.bg-wrap{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.bg-grid{position:absolute;inset:-60px;
+  background-image:linear-gradient(rgba(0,240,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.055) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse 92% 72% at 50% 18%,#000 18%,transparent 78%);
+  mask-image:radial-gradient(ellipse 92% 72% at 50% 18%,#000 18%,transparent 78%);
+}
+.bg-glow{position:absolute;top:-20%;left:50%;width:920px;height:920px;transform:translateX(-50%);
+  background:radial-gradient(circle,rgba(0,240,255,.10) 0%,rgba(77,140,255,.07) 38%,transparent 68%);border-radius:50%}
+.bg-glow.b2{top:auto;bottom:-32%;left:14%;width:760px;height:760px;
+  background:radial-gradient(circle,rgba(77,140,255,.09) 0%,transparent 66%)}
+header{position:fixed;top:0;left:0;width:100%;z-index:1000;
+  background:rgba(7,9,13,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;transition:background .3s,border-color .3s,box-shadow .3s}
+header.scrolled{background:rgba(7,9,13,.92);border-bottom-color:var(--line);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+nav{max-width:var(--maxw);margin:0 auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--text);font-weight:700;font-size:1.04rem;flex-shrink:0}
+.logo-mark{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:grid;place-items:center;font-size:.74rem;font-weight:800;color:#061019;box-shadow:0 0 18px rgba(0,240,255,.35)}
+.logo small{color:var(--muted);font-weight:500;font-size:.75rem}
+.nav-links{display:flex;list-style:none;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{display:block;white-space:nowrap;color:var(--muted);text-decoration:none;font-size:.83rem;padding:6px 11px;border-radius:8px;transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.nav-links a.active{color:var(--accent);background:rgba(0,240,255,.08)}
+.nav-cta{display:inline-flex;align-items:center;gap:7px;padding:7px 15px;border-radius:9px;flex-shrink:0;
+  border:1px solid var(--line-hi);background:rgba(0,240,255,.06);color:var(--accent);font-size:.82rem;font-weight:600;
+  text-decoration:none;transition:background .2s,box-shadow .2s}
+.nav-cta:hover{background:rgba(0,240,255,.14);box-shadow:0 0 20px rgba(0,240,255,.2)}
+main{position:relative}
+section{padding:96px 24px;position:relative}
+.container{max-width:var(--maxw);margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.73rem;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--accent);font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid var(--line-hi);background:rgba(0,240,255,.05)}
+.eyebrow i{font-size:.72rem}
+h2.section-title{font-size:clamp(1.45rem,3.1vw,2rem);font-weight:700;letter-spacing:-.4px;line-height:1.4}
+.section-head{max-width:790px;margin-bottom:46px}
+.section-head .desc{color:var(--muted);margin-top:14px;font-size:.94rem}
+.hero{padding:146px 24px 96px}
+.hero h1{font-size:clamp(1.95rem,5vw,3.3rem);line-height:1.24;font-weight:800;letter-spacing:-1px;margin:22px 0 20px}
+.hero h1 .hl{background:linear-gradient(100deg,var(--accent) 8%,var(--accent2) 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{color:var(--muted);font-size:clamp(.93rem,1.5vw,1.04rem);max-width:680px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.hero-tags span{font-size:.77rem;color:#b9c6d6;border:1px solid var(--line);background:rgba(255,255,255,.03);padding:4px 11px;border-radius:999px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;border-radius:10px;
+  font-size:.9rem;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#12b8e8);color:#04121a;box-shadow:0 8px 24px rgba(0,240,255,.22)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,240,255,.32)}
+.btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:var(--line-hi);color:var(--accent);transform:translateY(-2px)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:54px;
+  background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.stat{background:rgba(11,15,21,.75);padding:22px 20px}
+.stat .value{font-size:clamp(1.4rem,2.8vw,1.95rem);font-weight:800;letter-spacing:-.5px;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat .value em{font-style:normal;color:var(--accent);font-size:.74em;margin-left:2px}
+.stat .label{color:var(--muted);font-size:.79rem;margin-top:6px;line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;
+  backdrop-filter:blur(8px);transition:transform .28s,border-color .28s,box-shadow .28s;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0 0 auto 0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0;transition:opacity .28s}
+.card:hover{transform:translateY(-4px);border-color:rgba(0,240,255,.28);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.card:hover::after{opacity:1}
+.card-icon{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:1rem;
+  color:var(--accent);background:rgba(0,240,255,.09);border:1px solid rgba(0,240,255,.2);margin-bottom:16px}
+.card h3{font-size:1rem;font-weight:700;margin-bottom:9px;letter-spacing:-.2px}
+.card p{color:var(--muted);font-size:.865rem;line-height:1.8}
+.card .meta{margin-top:14px;font-size:.76rem;color:var(--muted2);display:flex;flex-wrap:wrap;gap:6px}
+.project{background:var(--panel-2);border:1px solid var(--line);border-radius:16px;padding:32px;margin-bottom:22px;
+  position:relative;overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.project::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--accent),rgba(77,140,255,.35));opacity:.55}
+.project:hover{border-color:rgba(0,240,255,.24);box-shadow:0 20px 48px rgba(0,0,0,.42)}
+.project-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:4px}
+.project-no{font-size:.72rem;font-weight:800;letter-spacing:1px;color:var(--accent);font-variant-numeric:tabular-nums}
+.project h3{font-size:clamp(1.02rem,2.1vw,1.28rem);font-weight:700;letter-spacing:-.3px}
+.role{font-size:.72rem;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid rgba(52,211,153,.34);color:var(--ok);background:rgba(52,211,153,.08)}
+.role.core{border-color:rgba(251,191,36,.32);color:var(--warn);background:rgba(251,191,36,.08)}
+.project-pain{margin-top:12px;font-size:.83rem;color:var(--muted2);border-left:2px solid rgba(248,113,113,.35);padding-left:12px}
+.project-pain b{color:#f0a3a3;font-weight:600}
+.project-body{display:grid;grid-template-columns:1.35fr 1fr;gap:30px;margin-top:18px}
+.project-main p.lead{color:#b9c6d6;font-size:.885rem}
+.field-label{font-size:.71rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted2);font-weight:600;margin:20px 0 10px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.flow .node{font-size:.755rem;color:#cbd6e3;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:7px;padding:5px 9px;line-height:1.5}
+.flow .node.accent{color:var(--accent);border-color:rgba(0,240,255,.28);background:rgba(0,240,255,.06)}
+.flow .node.ok{color:var(--ok);border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.07)}
+.flow .arrow{color:var(--muted2);font-size:.68rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:.725rem;color:#9fb0c4;border:1px solid var(--line);border-radius:6px;padding:3px 9px;background:rgba(255,255,255,.02)}
+.kpis{display:flex;flex-direction:column;gap:10px}
+.kpi{display:flex;align-items:baseline;gap:12px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:rgba(255,255,255,.025)}
+.kpi b{font-size:1.22rem;font-weight:800;color:var(--accent);letter-spacing:-.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.785rem;color:var(--muted);line-height:1.55}
+.repo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.repo{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;text-decoration:none;color:inherit;transition:transform .25s,border-color .25s,background .25s}
+.repo:hover{transform:translateY(-4px);border-color:rgba(0,240,255,.3);background:rgba(20,28,38,.86)}
+.repo-top{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.repo-top i{color:var(--accent);font-size:.9rem}
+.repo-top h4{font-size:.96rem;font-weight:700;letter-spacing:-.2px}
+.repo-top .lang{margin-left:auto;font-size:.7rem;color:var(--muted2);border:1px solid var(--line);border-radius:5px;padding:1px 7px;white-space:nowrap}
+.repo p{color:var(--muted);font-size:.81rem;line-height:1.75;flex:1}
+.repo .chips{margin-top:13px}
+.repo .go{margin-top:13px;font-size:.77rem;color:var(--accent);font-weight:600}
+.live{margin-top:26px;border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(135deg,rgba(0,240,255,.05),rgba(77,140,255,.04));padding:24px 26px;
+  display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:center}
+.live-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.dot-live{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px rgba(52,211,153,.9);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+.live h4{font-size:.95rem;font-weight:700}
+.live .sub{font-size:.73rem;color:var(--muted2);margin-top:2px}
+.live-metrics{display:flex;gap:28px;flex-wrap:wrap}
+.lm .v{font-size:1.3rem;font-weight:800;font-variant-numeric:tabular-nums}
+.lm .v small{font-size:.66em;color:var(--muted);font-weight:600;margin-left:3px}
+.lm .k{font-size:.72rem;color:var(--muted2);margin-top:2px}
+.spark{width:100%;height:96px;display:block}
+.stack-table{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
+.stack-row{display:grid;grid-template-columns:158px 1fr;border-bottom:1px solid var(--line)}
+.stack-row:last-child{border-bottom:none}
+.stack-layer{padding:20px 22px;background:rgba(255,255,255,.025);border-right:1px solid var(--line);
+  font-size:.8rem;font-weight:700;color:var(--accent);display:flex;flex-direction:column;justify-content:center;gap:3px}
+.stack-layer small{color:var(--muted2);font-weight:500;font-size:.69rem;letter-spacing:.6px;text-transform:uppercase}
+.stack-items{padding:18px 22px;display:flex;flex-wrap:wrap;gap:8px;align-content:center}
+.stack-items span{font-size:.775rem;color:#c4d1e0;border:1px solid var(--line);border-radius:7px;padding:4px 10px;background:rgba(255,255,255,.025)}
+.process{display:grid;grid-template-columns:repeat(9,1fr);gap:10px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:16px 14px;transition:border-color .25s,transform .25s}
+.step:hover{border-color:rgba(0,240,255,.3);transform:translateY(-3px)}
+.step .idx{font-size:.67rem;color:var(--accent);font-weight:700;letter-spacing:1px}
+.step h5{font-size:.84rem;font-weight:700;margin-top:6px}
+.step p{font-size:.72rem;color:var(--muted2);margin-top:5px;line-height:1.6}
+.contact-box{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:stretch}
+.contact-main{background:var(--panel-2);border:1px solid var(--line);border-radius:16px;padding:34px}
+.contact-main h3{font-size:1.22rem;font-weight:700;margin-bottom:12px}
+.contact-main p{color:var(--muted);font-size:.885rem}
+.contact-links{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+.clink{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:10px;border:1px solid var(--line);
+  background:rgba(255,255,255,.025);text-decoration:none;color:var(--text);transition:border-color .2s,background .2s}
+.clink:hover{border-color:var(--line-hi);background:rgba(0,240,255,.06)}
+.clink i{color:var(--accent);width:18px;text-align:center}
+.clink .t{font-size:.845rem;font-weight:600}
+.clink .d{font-size:.73rem;color:var(--muted2)}
+.contact-aside{border:1px solid var(--line);border-radius:16px;padding:34px;
+  background:linear-gradient(150deg,rgba(0,240,255,.06),rgba(77,140,255,.03));display:flex;flex-direction:column;justify-content:center}
+.contact-aside h4{font-size:.94rem;margin-bottom:10px}
+.contact-aside p{color:var(--muted);font-size:.84rem}
+.contact-aside .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.contact-aside .tags span{font-size:.73rem;color:var(--accent);border:1px solid rgba(0,240,255,.24);border-radius:999px;padding:3px 11px;background:rgba(0,240,255,.06)}
+footer{border-top:1px solid var(--line);padding:32px 24px 42px}
+.footer-inner{max-width:var(--maxw);margin:0 auto;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.footer-inner p{color:var(--muted2);font-size:.77rem}
+.footer-links{display:flex;gap:16px}
+.footer-links a{color:var(--muted);font-size:.79rem;text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--accent)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:1024px){
+  .project-body{grid-template-columns:1fr;gap:20px}
+  .live{grid-template-columns:1fr}
+  .contact-box{grid-template-columns:1fr}
+  .process{grid-template-columns:repeat(3,1fr)}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:720px){
+  section{padding:66px 18px}
+  .hero{padding:120px 18px 70px}
+  .project{padding:24px 20px}
+  .stack-row{grid-template-columns:1fr}
+  .stack-layer{border-right:none;border-bottom:1px solid var(--line);flex-direction:row;gap:10px;align-items:baseline}
+  .process{grid-template-columns:repeat(2,1fr)}
+  .logo small{display:none}
+  .nav-cta span{display:none}
+  .nav-cta{padding:7px 11px}
+  .live{padding:20px}
+}
+@media(max-width:460px){
+  .hero-stats{grid-template-columns:1fr}
+  .stat{padding:18px}
+}
+</style>
 </head>
 <body>
-    <!-- 背景效果 -->
-    <div class="bg-container">
-        <div class="bg-grid"></div>
-        <div class="bg-glow"></div>
+<div class="bg-wrap">
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+  <div class="bg-glow b2"></div>
+</div><header id="site-header">
+  <nav>
+    <a href="#home" class="logo">
+      <span class="logo-mark">JN</span>
+      <span>Johnnny<small> 焊装数字化</small></span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#home" class="active">首页</a></li>
+      <li><a href="#capabilities">能力</a></li>
+      <li><a href="#projects">项目</a></li>
+      <li><a href="#opensource">开源</a></li>
+      <li><a href="#stack">技术栈</a></li>
+      <li><a href="#delivery">交付</a></li>
+      <li><a href="#contact">联系</a></li>
+    </ul>
+    <a href="https://github.com/Johnnnyc" target="_blank" rel="noopener" class="nav-cta">
+      <i class="fab fa-github"></i><span>GitHub</span>
+    </a>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="container">
+    <div class="eyebrow reveal"><i class="fas fa-industry"></i> 汽车焊装 · 工业数字化 · 全链路落地</div>
+    <h1 class="reveal">把焊装车间的每一条焊道，<br><span class="hl">变成可追溯的数据。</span></h1>
+    <p class="hero-sub reveal">
+      过去一年围绕焊装车间数字化转型，主导及核心参与 4 个数字化项目，覆盖数据接入、软件开发、AI 视觉应用与数字化系统落地。
+      从 PLC 与机器人程序修改，到上位机、数据库、Web 可视化界面，整条链路自己打通。
+    </p>
+    <div class="hero-tags reveal">
+      <span>PLC / 机器人程序</span>
+      <span>上位机与数据库</span>
+      <span>Web 可视化</span>
+      <span>设备数据采集</span>
+      <span>机器视觉 AI 检测</span>
+      <span>LoRa / OPC UA / MQTT</span>
+    </div>
+    <div class="hero-actions reveal">
+      <a href="#projects" class="btn btn-primary"><i class="fas fa-diagram-project"></i> 查看数字化项目</a>
+      <a href="#opensource" class="btn btn-ghost"><i class="fab fa-github"></i> 开源项目</a>
     </div>
 
-    <!-- 导航栏 -->
-    <header>
-        <nav>
-            <a href="#" class="logo">
-                <span>Tech</span>Portfolio
-            </a>
-            <ul class="nav-links">
-                <li><a href="#home">首页</a></li>
-                <li><a href="#about">关于我</a></li>
-                <li><a href="#projects">项目</a></li>
-                <li><a href="#contact">联系我</a></li>
-            </ul>
-            <div class="ping-time" style="color: #00f0ff; font-size: 0.9rem;">
-                最后更新: <span id="last-ping-time">--</span>
+    <div class="hero-stats reveal">
+      <div class="stat">
+        <div class="value"><span class="num" data-target="100">0</span><em>台</em></div>
+        <div class="label">设备状态接入（20 台 LoRa + 80 台 OPC UA）</div>
+      </div>
+      <div class="stat">
+        <div class="value"><span class="num" data-target="5">0</span><em>条线体</em></div>
+        <div class="label">小支架焊道 100% 视觉防错覆盖</div>
+      </div>
+      <div class="stat">
+        <div class="value"><span class="num" data-target="20">0</span><em>台</em></div>
+        <div class="label">安川机器人焊接工艺参数监控</div>
+      </div>
+      <div class="stat">
+        <div class="value"><span class="num" data-target="4">0</span><em>个项目</em></div>
+        <div class="label">主导 / 核心参与，覆盖 4 类数字化场景</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="capabilities">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><i class="fas fa-layer-group"></i> 个人能力</div>
+      <h2 class="section-title" style="margin-top:18px;">从现场层到应用层的全链路能力</h2>
+      <p class="desc">
+        不是单点技术，而是把「设备 → 数据 → 界面 → 决策」这条链路完整闭合：
+        能在现场改 PLC 与机器人程序，也能写上位机、建数据库、做 Web 看板，还能把异常直接推到现场人的手机上。
+      </p>
+    </div>
+
+    <div class="cards">
+      <div class="card reveal">
+        <div class="card-icon"><i class="fas fa-microchip"></i></div>
+        <h3>个人数字化能力</h3>
+        <p>具备从现场层到应用层的全链路能力，涵盖 PLC／机器人程序修改、上位机与数据库开发、Web 可视化界面、设备数据采集接入、机器视觉 AI 检测等软硬件结合的数字化场景。</p>
+        <div class="meta"><span>软硬结合</span><span>端到端</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon"><i class="fas fa-list-check"></i></div>
+        <h3>项目管理能力</h3>
+        <p>能够独立牵头从方案设计、物资采购、软硬件安装、现场调试到数据验证的完整闭环；在视觉防错项目中作为核心成员，配合团队按节点推进框架搭建、程序编写与上线验证。</p>
+        <div class="meta"><span>独立牵头</span><span>闭环交付</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon"><i class="fas fa-sitemap"></i></div>
+        <h3>业务流程梳理</h3>
+        <p>长期扎根焊装一线，熟悉手工焊焊道监测、设备状态采集、小支架焊道防错等现场业务流程，能将实际生产痛点梳理转化为明确、可落地的数字化需求。</p>
+        <div class="meta"><span>一线经验</span><span>需求转化</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+        <h3>数据挖掘与应用</h3>
+        <p>基于采集的设备状态、待焊状态及焊道检测数据，完成数据库归集与 Web 界面呈现，并结合钉钉推送将异常信息直达现场，支撑生产与质量决策。</p>
+        <div class="meta"><span>数据归集</span><span>异常直达</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon"><i class="fas fa-users"></i></div>
+        <h3>新人培养与经验传承</h3>
+        <p>在项目实施过程中承担现场调试与技术经验传递，协助新成员理解 PLC 逻辑、视觉系统原理及数据采集流程，编写十余份指导文件，开展多场次数字化技术相关培训。</p>
+        <div class="meta"><span>十余份文档</span><span>多场培训</span></div>
+      </div>
+    </div>
+  </div>
+</section><section id="projects">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><i class="fas fa-diagram-project"></i> 数字化项目</div>
+      <h2 class="section-title" style="margin-top:18px;">过去一年：4 个真正落地的车间数字化项目</h2>
+      <p class="desc">从「设备状态看不见」，到「手工焊焊道 100% 在线监测」，再到「AI 视觉防错」与「工艺参数可追溯」——每个项目都对应现场一个真实痛点。</p>
+    </div>
+
+    <article class="project reveal">
+      <div class="project-head">
+        <span class="project-no">01</span>
+        <h3>焊装车间状态监测系统开发</h3>
+        <span class="role">独立开发 · 部署</span>
+      </div>
+      <div class="project-pain"><b>现场痛点：</b>设备状态不透明，信息靠人工排查，异常发现滞后。</div>
+      <div class="project-body">
+        <div class="project-main">
+          <p class="lead">
+            全自主完成软硬件采购、方案设计、PLC 程序修改、上位机开发、数据库搭建及数字化 Web 界面搭建；
+            实现焊装区域 20 台孤岛设备无线 LoRa 采集、区域 80 台焊接工作站设备状态 OPC 采集，以及除尘设备的无线采集，
+            并通过钉钉消息推送与网页实时呈现。
+          </p>
+          <div class="field-label">数据链路</div>
+          <div class="flow">
+            <span class="node">20 台孤岛设备 · LoRa</span>
+            <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+            <span class="node">80 台焊接工作站 · OPC</span>
+            <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+            <span class="node">除尘设备 · 无线采集</span>
+            <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+            <span class="node accent">上位机采集服务</span>
+            <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+            <span class="node accent">数据库</span>
+            <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+            <span class="node accent">Web 实时界面</span>
+            <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+            <span class="node ok">钉钉推送</span>
+          </div>
+          <div class="field-label">我的工作</div>
+          <div class="chips">
+            <span>软硬件采购</span><span>方案设计</span><span>PLC 程序修改</span><span>上位机开发</span><span>数据库搭建</span><span>Web 界面</span><span>钉钉机器人</span>
+          </div>
+        </div>
+        <div class="project-side">
+          <div class="field-label">解决与成果</div>
+          <div class="kpis">
+            <div class="kpi"><b>20 台</b><span>孤岛设备无线 LoRa 接入，摆脱现场布线依赖</span></div>
+            <div class="kpi"><b>80 台</b><span>焊接工作站经 OPC 统一采集设备状态</span></div>
+            <div class="kpi"><b>实时</b><span>网页呈现 + 钉钉推送，状态从人工排查变为自动触达</span></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="project reveal">
+      <div class="project-head">
+        <span class="project-no">02</span>
+        <h3>后副 OP150 手工焊接焊道监测</h3>
+        <span class="role">独立开发 · 部署</span>
+      </div>
+      <div class="project-pain"><b>现场痛点：</b>手工焊环节质量无在线监控手段，焊道是否执行全靠人工确认。</div>
+      <div class="project-body">
+        <div class="project-main">
+          <p class="lead">
+            独立完成物资采买、方案设计、PLC 程序修改、现场调试及数据验证；实现手工焊焊道 100% 监测，
+            为基地内手工焊焊道监测的首例应用，填补了手工焊环节质量在线监控的空白。
+          </p>
+          <div class="field-label">监测原理链路</div>
+          <div class="flow">
+            <span class="node">电流变送器</span>
+            <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+            <span class="node">无线透传至工位机</span>
+            <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+            <span class="node accent">上位机采集判定</span>
+            <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+            <span class="node accent">PLC 联锁</span>
+            <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+            <span class="node ok">焊道 100% 监测</span>
+          </div>
+          <div class="field-label">我的工作</div>
+          <div class="chips">
+            <span>物资采买</span><span>方案设计</span><span>PLC 程序修改</span><span>现场调试</span><span>数据验证</span><span>联锁逻辑</span>
+          </div>
+        </div>
+        <div class="project-side">
+          <div class="field-label">解决与成果</div>
+          <div class="kpis">
+            <div class="kpi"><b>100%</b><span>手工焊焊道监测覆盖，无漏检</span></div>
+            <div class="kpi"><b>首例</b><span>基地内手工焊焊道监测首次落地应用</span></div>
+            <div class="kpi"><b>0 → 1</b><span>填补手工焊环节质量在线监控的空白</span></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="project reveal">
+      <div class="project-head">
+        <span class="project-no">03</span>
+        <h3>焊装车间视觉防错系统搭建</h3>
+        <span class="role core">核心参与者</span>
+      </div>
+      <div class="project-pain"><b>现场痛点：</b>小支架焊道漏焊、错焊难以在线拦截，存在流出风险。</div>
+      <div class="project-body">
+        <div class="project-main">
+          <p class="lead">
+            协助搭建视觉软件框架，主导编写 PLC、机器人程序，开发目视化系统，并完成视觉调试与视觉验证；
+            实现桥壳、前后副车架共 5 条线体小支架焊道 100% 防错，有效杜绝漏焊、错焊流出。
+          </p>
+          <div class="field-label">防错链路</div>
+          <div class="flow">
+            <span class="node">工业相机 / 光源</span>
+            <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+            <span class="node accent">视觉软件框架</span>
+            <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+            <span class="node accent">PLC 程序</span>
+            <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+            <span class="node accent">机器人程序</span>
+            <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+            <span class="node accent">目视化系统</span>
+            <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+            <span class="node ok">OK / NG 拦截</span>
+          </div>
+          <div class="field-label">我的工作</div>
+          <div class="chips">
+            <span>视觉框架搭建</span><span>PLC 程序编写</span><span>机器人程序编写</span><span>目视化开发</span><span>视觉调试</span><span>视觉验证</span>
+          </div>
+        </div>
+        <div class="project-side">
+          <div class="field-label">解决与成果</div>
+          <div class="kpis">
+            <div class="kpi"><b>5 条</b><span>线体覆盖：桥壳、前副车架、后副车架</span></div>
+            <div class="kpi"><b>100%</b><span>小支架焊道防错率</span></div>
+            <div class="kpi"><b>0 流出</b><span>有效杜绝漏焊、错焊流出</span></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="project reveal">
+      <div class="project-head">
+        <span class="project-no">04</span>
+        <h3>焊装前后副安川机器人焊接过程监控</h3>
+        <span class="role">数据采集 · 目视化</span>
+      </div>
+      <div class="project-pain"><b>现场痛点：</b>焊接工艺参数无记录，质量分析与参数优化缺少数据依据。</div>
+      <div class="project-body">
+        <div class="project-main">
+          <p class="lead">
+            针对焊装前后副 20 台安川机器人，接入焊接过程电流、电压、焊接速度等关键工艺参数，
+            实现参数实时采集与目视化曲线呈现；焊接过程状态可追溯、异常可及时发现，为焊接质量分析与工艺参数优化提供数据支撑。
+          </p>
+          <div class="field-label">数据链路</div>
+          <div class="flow">
+            <span class="node">20 台安川机器人</span>
+            <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+            <span class="node">电流 / 电压 / 焊接速度</span>
+            <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+            <span class="node accent">实时采集</span>
+            <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+            <span class="node accent">目视化曲线</span>
+            <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+            <span class="node ok">质量追溯 / 工艺优化</span>
+          </div>
+          <div class="field-label">我的工作</div>
+          <div class="chips">
+            <span>工艺参数接入</span><span>数据采集</span><span>实时曲线</span><span>目视化界面</span><span>数据追溯</span>
+          </div>
+        </div>
+        <div class="project-side">
+          <div class="field-label">解决与成果</div>
+          <div class="kpis">
+            <div class="kpi"><b>20 台</b><span>安川机器人接入焊接过程监控</span></div>
+            <div class="kpi"><b>3 类</b><span>电流、电压、焊接速度关键参数</span></div>
+            <div class="kpi"><b>可追溯</b><span>为质量分析与工艺参数优化提供数据支撑</span></div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section><section id="opensource">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><i class="fab fa-github"></i> 开源作品</div>
+      <h2 class="section-title" style="margin-top:18px;">车间之外，技术能力的公开证据</h2>
+      <p class="desc">厂内的项目不能开源，所以我把同样的技术路线在个人仓库里完整复刻：多协议采集平台、数字孪生、AI 视觉、桌面端工具与嵌入式设备。</p>
+    </div>
+
+    <div class="repo-grid">
+      <a class="repo reveal" href="https://github.com/Johnnnyc/DigitalTwin" target="_blank" rel="noopener">
+        <div class="repo-top">
+          <i class="fas fa-network-wired"></i>
+          <h4>DigitalTwin</h4>
+          <span class="lang">C#</span>
+        </div>
+        <p>焊装设备数字化采集与看板平台。串口 Modbus RTU、独立 TCP 通道、通用 PLC 轮询、OPC UA 节点读写多协议并行采集，2 秒主采集循环经 SignalR 实时推送；数据落 SQLite / SQL Server / 阿里云 Tablestore，传感器屏蔽与 OPC 断连经钉钉机器人告警。</p>
+        <div class="chips">
+          <span>ASP.NET Core</span><span>OPC UA</span><span>Modbus RTU</span><span>SignalR</span><span>SQL Server</span><span>Tablestore</span>
+        </div>
+        <span class="go">查看仓库 <i class="fas fa-arrow-right"></i></span>
+      </a>
+
+      <a class="repo reveal" href="https://github.com/Johnnnyc/RobotMonitoringSystem" target="_blank" rel="noopener">
+        <div class="repo-top">
+          <i class="fas fa-robot"></i>
+          <h4>RobotMonitoringSystem</h4>
+          <span class="lang">JavaScript</span>
+        </div>
+        <p>机器人数字孪生状态监测系统。后端通过 HSL 实时采集 30 台机器人的焊接数据、控制状态与运行反馈，200ms 采集周期入库；前端用 Three.js 搭建孪生场景，状态灯区分运行 / 待机 / 停止 / 故障，鼠标悬停即看实时数据。</p>
+        <div class="chips">
+          <span>.NET 8</span><span>Web API</span><span>Three.js</span><span>HSL</span><span>SQL Server</span><span>Swagger</span>
+        </div>
+        <span class="go">查看仓库 <i class="fas fa-arrow-right"></i></span>
+      </a>
+
+      <a class="repo reveal" href="https://github.com/Johnnnyc/ViewFaceDemo" target="_blank" rel="noopener">
+        <div class="repo-top">
+          <i class="fas fa-face-viewfinder"></i>
+          <h4>ViewFaceDemo</h4>
+          <span class="lang">C#</span>
+        </div>
+        <p>人脸实时比对系统。基于 ViewFaceCore（SeetaFace6）的 Windows 桌面应用：摄像头预览、人脸检测与特征提取、1:N 比对、500ms 实时比对模式，相似度降序排名并以 0.6 阈值判定同一人，附带批量脚本生成相似度矩阵。</p>
+        <div class="chips">
+          <span>.NET 9</span><span>WinForms</span><span>SeetaFace6</span><span>SkiaSharp</span><span>1:N 比对</span>
+        </div>
+        <span class="go">查看仓库 <i class="fas fa-arrow-right"></i></span>
+      </a>
+
+      <a class="repo reveal" href="https://github.com/Johnnnyc/Picture-To-3D" target="_blank" rel="noopener">
+        <div class="repo-top">
+          <i class="fas fa-cube"></i>
+          <h4>Picture-To-3D</h4>
+          <span class="lang">Python</span>
+        </div>
+        <p>图片一键转 3D 网格模型的桌面工具。基于 TripoSR 构建，PySide6 + Three.js（WebEngine）暗色界面，GPU 推理不到 0.5 秒，精度 64 ~ 384 可调；支持拖放加载、实时旋转缩放预览、线框模式与 OBJ / GLB 导出，显存不足自动降级 CPU。</p>
+        <div class="chips">
+          <span>Python</span><span>PySide6</span><span>TripoSR</span><span>Three.js</span><span>PyTorch</span>
+        </div>
+        <span class="go">查看仓库 <i class="fas fa-arrow-right"></i></span>
+      </a>
+
+      <a class="repo reveal" href="https://github.com/Johnnnyc/ESP32_MiDevice" target="_blank" rel="noopener">
+        <div class="repo-top">
+          <i class="fas fa-microchip"></i>
+          <h4>ESP32_MiDevice</h4>
+          <span class="lang">Python</span>
+        </div>
+        <p>ESP32 温湿度监控设备。DHT11 采集 + MQTT 双向通信（远程取数、风扇开关指令）+ Firebase 实时数据库存储 + 从 GitHub 自动 OTA 固件更新，构成「现场传感器 → 云端 → 网页」的完整最小闭环。本页下方的实时数据即来自该设备。</p>
+        <div class="chips">
+          <span>ESP32</span><span>MicroPython</span><span>MQTT</span><span>Firebase</span><span>OTA</span><span>DHT11</span>
+        </div>
+        <span class="go">查看仓库 <i class="fas fa-arrow-right"></i></span>
+      </a>
+
+      <a class="repo reveal" href="https://github.com/Johnnnyc" target="_blank" rel="noopener">
+        <div class="repo-top">
+          <i class="fas fa-code-branch"></i>
+          <h4>更多仓库</h4>
+          <span class="lang">GitHub</span>
+        </div>
+        <p>还包括 3D 建模、VS Code 扩展、QEMU ESP32 模拟、多智能体框架等方向的探索与源码研读。持续关注工业数据采集、机器视觉与 AI 在产线的落地方式。</p>
+        <div class="chips">
+          <span>AI Agent</span><span>嵌入式</span><span>3D</span><span>工具链</span>
+        </div>
+        <span class="go">访问主页 <i class="fas fa-arrow-right"></i></span>
+      </a>
+    </div>
+
+    <div class="live reveal">
+      <div>
+        <div class="live-head">
+          <span class="dot-live"></span>
+          <div>
+            <h4>现场设备实时数据 · Live</h4>
+            <div class="sub">ESP32 + DHT11 → MQTT → Firebase → 本页面，全链路由本人搭建</div>
+          </div>
+        </div>
+        <div class="live-metrics">
+          <div class="lm">
+            <div class="v" id="lv-temp">--<small>°C</small></div>
+            <div class="k">温度</div>
+          </div>
+          <div class="lm">
+            <div class="v" id="lv-hum">--<small>%</small></div>
+            <div class="k">湿度</div>
+          </div>
+          <div class="lm">
+            <div class="v" id="lv-count">--</div>
+            <div class="k">已采集点数</div>
+          </div>
+          <div class="lm">
+            <div class="v" id="lv-time" style="font-size:.86rem;font-weight:600;">--</div>
+            <div class="k">最近上报</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <canvas id="spark" class="spark"></canvas>
+        <div class="spark-legend">
+          <span><i style="background:#00f0ff"></i>温度 °C</span>
+          <span><i style="background:#4d8cff"></i>湿度 %</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section><section id="stack">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><i class="fas fa-layer-group"></i> 技术栈</div>
+      <h2 class="section-title" style="margin-top:18px;">按「层」看能力，而不是按「语言」看技能</h2>
+      <p class="desc">工业数字化的难点从来不在某一门语言，而在于把五层结构连起来。下面每一层我都有实际落地经验。</p>
+    </div>
+
+    <div class="stack-table reveal">
+      <div class="stack-row">
+        <div class="stack-layer"><small>L1 现场设备层</small>设备与工艺</div>
+        <div class="stack-items">
+          <span>PLC 程序修改</span><span>安川 / 工业机器人程序</span><span>焊接电源与电流变送器</span><span>工业相机与光源</span><span>DHT11 / 温湿度传感器</span><span>除尘设备</span>
+        </div>
+      </div>
+      <div class="stack-row">
+        <div class="stack-layer"><small>L2 数据接入层</small>采集与协议</div>
+        <div class="stack-items">
+          <span>OPC UA</span><span>Modbus RTU / TCP</span><span>LoRa 无线采集</span><span>MQTT</span><span>串口通信</span><span>Socket / 主动推帧</span>
+        </div>
+      </div>
+      <div class="stack-row">
+        <div class="stack-layer"><small>L3 服务与算法层</small>上位机与处理</div>
+        <div class="stack-items">
+          <span>C# / .NET</span><span>ASP.NET Core Web API</span><span>SignalR 实时推送</span><span>Python</span><span>机器视觉 AI 检测</span><span>定时归档与统计</span>
+        </div>
+      </div>
+      <div class="stack-row">
+        <div class="stack-layer"><small>L4 数据存储层</small>落库与归集</div>
+        <div class="stack-items">
+          <span>SQL Server</span><span>SQLite</span><span>阿里云 Tablestore</span><span>Firebase 实时数据库</span><span>时序数据建模</span>
+        </div>
+      </div>
+      <div class="stack-row">
+        <div class="stack-layer"><small>L5 展示与触达层</small>界面与告警</div>
+        <div class="stack-items">
+          <span>Web 可视化界面</span><span>Three.js 数字孪生</span><span>实时趋势曲线</span><span>目视化防错界面</span><span>钉钉机器人推送</span><span>响应式前端</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="delivery">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><i class="fas fa-route"></i> 交付方式</div>
+      <h2 class="section-title" style="margin-top:18px;">一个项目从 0 到上线的完整闭环</h2>
+      <p class="desc">不是只写代码，也不是只做方案。下面这条路径，4 个项目都完整走过。</p>
+    </div>
+
+    <div class="process reveal">
+      <div class="step"><div class="idx">01</div><h5>现场调研</h5><p>扎在一线看流程，找真正的痛点</p></div>
+      <div class="step"><div class="idx">02</div><h5>需求梳理</h5><p>把痛点翻译成可落地的指标</p></div>
+      <div class="step"><div class="idx">03</div><h5>方案设计</h5><p>确定采集方式、链路与选型</p></div>
+      <div class="step"><div class="idx">04</div><h5>物资采购</h5><p>软硬件清单与到货跟进</p></div>
+      <div class="step"><div class="idx">05</div><h5>程序改造</h5><p>PLC / 机器人程序修改与联锁</p></div>
+      <div class="step"><div class="idx">06</div><h5>上位机开发</h5><p>采集服务、数据库与接口</p></div>
+      <div class="step"><div class="idx">07</div><h5>可视化开发</h5><p>Web 界面、曲线与目视化</p></div>
+      <div class="step"><div class="idx">08</div><h5>现场调试</h5><p>软硬件联调与异常处理</p></div>
+      <div class="step"><div class="idx">09</div><h5>数据验证</h5><p>准确性验证、培训与交付</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact-box">
+      <div class="contact-main reveal">
+        <div class="eyebrow"><i class="fas fa-paper-plane"></i> 联系我</div>
+        <h3 style="margin-top:16px;">如果你也在做车间数字化，欢迎交流</h3>
+        <p>设备状态采集、手工焊焊道监测、视觉防错、工艺参数监控，以及上位机 / 数据库 / Web 可视化，这些方向我都能聊到落地细节。</p>
+        <div class="contact-links">
+          <a class="clink" href="https://github.com/Johnnnyc" target="_blank" rel="noopener">
+            <i class="fab fa-github"></i>
+            <div>
+              <div class="t">GitHub · Johnnnyc</div>
+              <div class="d">开源项目与源码</div>
             </div>
-        </nav>
-    </header>
-
-    <!-- 英雄区域 -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h1>你好，我是开发者</h1>
-            <p>专注于前端开发，热爱创造炫酷的用户界面和流畅的用户体验</p>
-            <div class="hero-buttons">
-                <a href="#projects" class="btn btn-primary">查看项目</a>
-                <a href="#contact" class="btn btn-secondary">联系我</a>
+          </a>
+          <a class="clink" href="https://johnnnyc.github.io/github.io/" target="_blank" rel="noopener">
+            <i class="fas fa-globe"></i>
+            <div>
+              <div class="t">个人主页</div>
+              <div class="d">johnnnyc.github.io</div>
             </div>
+          </a>
         </div>
-    </section>
-
-    <!-- 关于我 -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">关于我</h2>
-            <div class="about-content fade-in">
-                <div class="about-text">
-                    <h3>我的技术栈</h3>
-                    <p>我是一名前端开发者，拥有多年的开发经验。我精通 HTML、CSS、JavaScript 等前端技术，熟悉 React、Vue 等现代前端框架。我喜欢创造美观、响应式的网站，注重用户体验和代码质量。</p>
-                    <p>我不断学习新技术，保持对前端领域的热情和好奇心。我相信技术的力量可以改变世界，我希望通过我的工作为用户带来更好的体验。</p>
-                    <div class="about-skills">
-                        <div class="skill">
-                            <i class="fab fa-html5"></i>
-                            <h4>HTML5</h4>
-                        </div>
-                        <div class="skill">
-                            <i class="fab fa-css3-alt"></i>
-                            <h4>CSS3</h4>
-                        </div>
-                        <div class="skill">
-                            <i class="fab fa-js"></i>
-                            <h4>JavaScript</h4>
-                        </div>
-                        <div class="skill">
-                            <i class="fab fa-react"></i>
-                            <h4>React</h4>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-image">
-                    <div style="width: 100%; height: 400px; background: linear-gradient(45deg, #00f0ff, #0080ff); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: rgba(10, 10, 10, 0.8); padding: 20px; text-align: center;">
-                        <i class="fas fa-microchip" style="font-size: 8rem; margin-bottom: 20px;"></i>
-                        <h3 style="font-size: 1.5rem; margin-bottom: 10px; color: #0a0a0a;">ESP32_MiDevice</h3>
-                        <p style="font-size: 1rem; margin-bottom: 20px;">ESP32温湿度采集与数据存储项目</p>
-                        <a href="https://github.com/Johnnnyc/ESP32_MiDevice.git" target="_blank" style="background: rgba(10, 10, 10, 0.8); color: #00f0ff; padding: 10px 20px; border-radius: 20px; text-decoration: none; font-weight: bold; transition: all 0.3s ease;">查看项目</a>
-                    </div>
-                </div>
-            </div>
+      </div>
+      <div class="contact-aside reveal">
+        <h4>我能接住的方向</h4>
+        <p>从现场设备到网页看板的端到端交付，尤其是「设备不联网、协议不统一、现场不让布线」这类硬骨头。</p>
+        <div class="tags">
+          <span>设备状态监测</span>
+          <span>焊道在线监测</span>
+          <span>AI 视觉防错</span>
+          <span>工艺参数采集</span>
+          <span>数据看板</span>
+          <span>钉钉告警</span>
         </div>
-    </section>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
 
-    <!-- 传感器数据 -->
-    <section id="sensor-data" class="projects">
-        <div class="container">
-            <h2 class="section-title">传感器数据</h2>
-            
-            <div class="projects-grid">
-                <div class="project-card fade-in">
-                    <div class="project-image">
-                        <i class="fas fa-temperature-high"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3>温度</h3>
-                        <p id="temperature">加载中...</p>
-                        <p class="small-text">实时更新</p>
-                    </div>
-                </div>
-                <div class="project-card fade-in">
-                    <div class="project-image">
-                        <i class="fas fa-tint"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3>湿度</h3>
-                        <p id="humidity">加载中...</p>
-                        <p class="small-text">实时更新</p>
-                    </div>
-                </div>
-                <div class="project-card fade-in">
-                    <div class="project-image">
-                        <i class="fas fa-clock"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3>更新时间</h3>
-                        <p id="update-time">加载中...</p>
-                        <p class="small-text">实时更新</p>
-                    </div>
-                </div>
-            </div>
-            <!-- 屏蔽按钮部分 -->
-            <!-- <div style="text-align: center; margin-top: 20px;">
-                <button class="btn btn-primary" onclick="refreshData()">🔄 刷新数据</button>
-                <button class="btn btn-secondary" onclick="getSensorData()" style="margin-left: 10px;">📡 获取传感器数据</button>
-                <button class="btn btn-secondary" onclick="testMQTTConnection()" style="margin-left: 10px;">🔌 测试MQTT连接</button>
-            </div> -->
-        </div>
-    </section>
+<footer>
+  <div class="footer-inner">
+    <p>© <span id="year">2026</span> Johnnny · 焊装车间数字化转型</p>
+    <div class="footer-links">
+      <a href="https://github.com/Johnnnyc" target="_blank" rel="noopener">GitHub</a>
+      <a href="#home">回到顶部</a>
+    </div>
+  </div>
+</footer><script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+<script>
+(function(){
+  document.getElementById('year').textContent = new Date().getFullYear();
 
-    <!-- 数据可视化 -->
-    <section id="data-visualization" class="projects">
-        <div class="container">
-            <h2 class="section-title">数据可视化</h2>
-            <div class="project-card fade-in" style="padding: 15px; margin-bottom: 20px;">
-                <h3>温湿度变化趋势</h3>
-                <div style="height: 300px; position: relative;">
-                    <canvas id="sensorChart"></canvas>
-                </div>
-            </div>
-        </div>
-    </section>
+  var header = document.getElementById('site-header');
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('#nav-links a'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
 
+  function onScroll(){
+    if(window.scrollY > 40) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
 
+    var pos = window.scrollY + 130;
+    var current = sections[0];
+    sections.forEach(function(s){ if(s.offsetTop <= pos) current = s; });
+    navLinks.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current.id);
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
 
-    <!-- 项目 -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title">我的项目</h2>
-            <div class="projects-grid">
-                <div class="project-card fade-in">
-                    <div class="project-image">
-                        <i class="fas fa-laptop-code"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3>个人博客</h3>
-                        <p>使用 React 和 Node.js 构建的个人博客系统，支持 markdown 写作和响应式设计。</p>
-                        <a href="#" class="btn btn-primary">查看详情</a>
-                    </div>
-                </div>
-                <div class="project-card fade-in">
-                    <div class="project-image">
-                        <i class="fas fa-shopping-cart"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3>电商网站</h3>
-                        <p>基于 Vue.js 构建的电商网站，包含商品展示、购物车和支付功能。</p>
-                        <a href="#" class="btn btn-primary">查看详情</a>
-                    </div>
-                </div>
-                <div class="project-card fade-in">
-                    <div class="project-image">
-                        <i class="fas fa-gamepad"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3>游戏网站</h3>
-                        <p>使用 HTML5 Canvas 构建的小游戏网站，包含多种休闲游戏。</p>
-                        <a href="#" class="btn btn-primary">查看详情</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 
-    <!-- 联系我 -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">联系我</h2>
-            <form class="contact-form fade-in">
-                <div class="form-group">
-                    <label for="name">姓名</label>
-                    <input type="text" id="name" name="name" required>
-                </div>
-                <div class="form-group">
-                    <label for="email">邮箱</label>
-                    <input type="email" id="email" name="email" required>
-                </div>
-                <div class="form-group">
-                    <label for="message">留言</label>
-                    <textarea id="message" name="message" required></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary">发送留言</button>
-            </form>
-        </div>
-    </section>
+  var counted = new Set();
+  var numObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting || counted.has(e.target)) return;
+      counted.add(e.target);
+      var target = parseInt(e.target.getAttribute('data-target'), 10);
+      var start = performance.now(), dur = 1100;
+      function tick(now){
+        var p = Math.min((now - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        e.target.textContent = Math.round(target * eased);
+        if(p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }, {threshold:0.4});
+  document.querySelectorAll('.num').forEach(function(el){ numObs.observe(el); });
 
-    <!-- 页脚 -->
-    <footer>
-        <div class="social-links">
-            <a href="#"><i class="fab fa-github"></i></a>
-            <a href="#"><i class="fab fa-twitter"></i></a>
-            <a href="#"><i class="fab fa-linkedin"></i></a>
-            <a href="#"><i class="fab fa-instagram"></i></a>
-        </div>
-        <p class="footer-text">© 2026 个人网站. 保留所有权利.</p>
-    </footer>
+  var firebaseConfig = {
+    apiKey: "AIzaSyD_QorWShFv5BeS4j4VSJoh2mCxyvgJ68Y",
+    authDomain: "esp32-sensor-data-ed101.firebaseapp.com",
+    databaseURL: "https://esp32-sensor-data-ed101-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "esp32-sensor-data-ed101"
+  };
 
-    <script>
-        // 滚动动画
-        function handleScroll() {
-            const elements = document.querySelectorAll('.fade-in');
-            elements.forEach(element => {
-                const elementTop = element.getBoundingClientRect().top;
-                const elementVisible = 150;
-                if (elementTop < window.innerHeight - elementVisible) {
-                    element.classList.add('visible');
-                }
-            });
-        }
+  var history = [];
+  var canvas = document.getElementById('spark');
 
-        window.addEventListener('scroll', handleScroll);
-        window.addEventListener('load', handleScroll);
+  function drawSpark(){
+    if(!canvas) return;
+    var dpr = window.devicePixelRatio || 1;
+    var w = canvas.clientWidth || 480;
+    var h = canvas.clientHeight || 96;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    var ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
 
-        // 平滑滚动
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
+    ctx.strokeStyle = 'rgba(120,160,190,0.14)';
+    ctx.lineWidth = 1;
+    for(var g = 1; g < 4; g++){
+      var gy = (h / 4) * g;
+      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+    }
 
-        // 导航栏滚动效果
-        window.addEventListener('scroll', function() {
-            const header = document.querySelector('header');
-            if (window.scrollY > 50) {
-                header.style.background = 'rgba(10, 10, 10, 0.9)';
-                header.style.boxShadow = '0 2px 20px rgba(0, 240, 255, 0.1)';
-            } else {
-                header.style.background = 'rgba(10, 10, 10, 0.8)';
-                header.style.boxShadow = 'none';
-            }
-        });
+    if(history.length < 2) return;
 
-        // 表单提交
-        document.querySelector('.contact-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // 获取表单数据
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-            const message = document.getElementById('message').value;
-            
-            // 验证表单数据
-            if (!name || !email || !message) {
-                alert('请填写所有必填字段');
-                return;
-            }
-            
-            // 保存留言到Firebase
-            if (database) {
-                const commentData = {
-                    name: name,
-                    email: email,
-                    message: message,
-                    timestamp: Date.now(),
-                    datetime: new Date().toLocaleString()
-                };
-                
-                // 生成唯一键并保存数据到根目录的messages节点
-                const key = Date.now().toString();
-                database.ref('messages/' + key).set(commentData).then(() => {
-                    alert('留言已发送！');
-                    this.reset();
-                }).catch((error) => {
-                    console.error('保存留言失败:', error);
-                    alert('留言发送失败，请重试');
-                });
-            } else {
-                alert('系统未初始化，请刷新页面重试');
-            }
-        });
+    function series(key){
+      var vals = history.map(function(d){ return d[key]; });
+      var min = Math.min.apply(null, vals);
+      var max = Math.max.apply(null, vals);
+      if(max - min < 0.6){ max = min + 0.6; }
+      return { vals: vals, min: min, max: max };
+    }
 
-        // Firebase配置
-        const firebaseConfig = {
-            apiKey: "AIzaSyD_QorWShFv5BeS4j4VSJoh2mCxyvgJ68Y",
-            authDomain: "esp32-sensor-data-ed101.firebaseapp.com",
-            databaseURL: "https://esp32-sensor-data-ed101-default-rtdb.asia-southeast1.firebasedatabase.app",
-            projectId: "esp32-sensor-data-ed101"
-        };
-        
-        // 全局变量
-        let database = null;
-        let sensorChart = null;
-        let sensorDataHistory = [];
-        
-        // 处理传感器数据
-        function processSensorData(data) {
-            try {
-                // 确保数据格式正确
-                if (data.temperature === undefined || data.humidity === undefined) {
-                    console.error('Invalid sensor data format');
-                    return;
-                }
-                
-                // 添加时间戳
-                const processedData = {
-                    temperature: parseFloat(data.temperature),
-                    humidity: parseFloat(data.humidity),
-                    datetime: data.datetime || new Date().toLocaleString(),
-                    timestamp: data.timestamp || Date.now()
-                };
-                
-                // 保存数据到本地存储
-                saveSensorData(processedData);
-                
-                // 保存数据到Firebase
-                saveToFirebase(processedData);
-                
-                // 更新UI
-                updateUI(processedData);
-            } catch (error) {
-                console.error('Error processing sensor data:', error);
-            }
-        }
-        
-        // 保存数据到内存
-        function saveSensorData(data) {
-            try {
-                // 替换内存数据为最新的单条数据
-                sensorDataHistory = [data];
-            } catch (error) {
-                console.error('存储数据失败:', error);
-            }
-        }
-        
-        // 保存数据到Firebase
-        function saveToFirebase(data) {
-            try {
-                // 生成唯一键
-                const key = database.ref('sensor-data').push().key;
-                // 保存数据
-                database.ref('sensor-data/' + key).set(data);
-                console.log('Data saved to Firebase');
-            } catch (error) {
-                console.error('Failed to save data to Firebase:', error);
-            }
-        }
-        
-        // 从Firebase获取历史数据
-        function getFromFirebase() {
-            try {
-                database.ref('sensor-data').orderByChild('timestamp').limitToLast(50).once('value', (snapshot) => {
-                    const data = snapshot.val();
-                    if (data) {
-                        // 转换为数组
-                        const history = Object.values(data);
-                        // 按时间戳排序
-                        history.sort((a, b) => a.timestamp - b.timestamp);
-                        // 保存到内存
-                        sensorDataHistory = history;
-                        // 获取最新的数据
-                        if (history.length > 0) {
-                            const latestData = history[history.length - 1];
-                            // 更新UI
-                            updateUI(latestData);
-                        }
-                    }
-                });
-            } catch (error) {
-                console.error('Failed to get data from Firebase:', error);
-            }
-        }
-        
-        // 实时监听Firebase数据变化
-        function listenToFirebaseChanges() {
-            try {
-                database.ref('sensor-data').on('value', (snapshot) => {
-                    const data = snapshot.val();
-                    if (data) {
-                        // 转换为数组
-                        const history = Object.values(data);
-                        // 按时间戳排序
-                        history.sort((a, b) => a.timestamp - b.timestamp);
-                        // 保存到内存
-                        sensorDataHistory = history;
-                        // 获取最新的数据
-                        if (history.length > 0) {
-                            const latestData = history[history.length - 1];
-                            // 更新UI
-                            updateUI(latestData);
-                        }
-                    }
-                });
-                console.log('开始实时监听Firebase数据变化');
-            } catch (error) {
-                console.error('Failed to listen to Firebase changes:', error);
-            }
-        }
-        
-        // 获取历史数据
-        function getSensorHistory() {
-            try {
-                return sensorDataHistory || [];
-            } catch (error) {
-                console.error('获取历史数据失败:', error);
-                return [];
-            }
-        }
-        
-        // 更新UI
-        function updateUI(data) {
-            try {
-                document.getElementById('temperature').textContent = data.temperature + ' °C';
-                document.getElementById('humidity').textContent = data.humidity + ' %';
-                document.getElementById('update-time').textContent = data.datetime;
-                
-                // 更新导航栏中的最后更新时间
-                const currentTime = new Date().toLocaleString();
-                document.getElementById('last-ping-time').textContent = currentTime;
-                
-                // 更新图表
-                drawSensorChart();
-            } catch (error) {
-                console.error('更新UI失败:', error);
-            }
-        }
-        
-        // 刷新传感器数据（手动触发）
-        function refreshData() {
-            try {
-                console.log('刷新温湿度数据...');
-                // 从Firebase获取最新数据
-                getFromFirebase();
-                
-                // 更新最后更新时间
-                const currentTime = new Date().toLocaleString();
-                document.getElementById('last-ping-time').textContent = currentTime;
-            } catch (error) {
-                console.error('刷新数据失败:', error);
-                // 即使失败，也更新最后更新时间
-                document.getElementById('last-ping-time').textContent = new Date().toLocaleString();
-                // 显示友好的错误信息
-                document.getElementById('temperature').textContent = '-- °C';
-                document.getElementById('humidity').textContent = '-- %';
-                document.getElementById('update-time').textContent = '数据获取失败';
-            }
-        }
+    function plot(key, color){
+      var s = series(key);
+      ctx.beginPath();
+      s.vals.forEach(function(v, i){
+        var x = (w / (s.vals.length - 1)) * i;
+        var y = h - 8 - ((v - s.min) / (s.max - s.min)) * (h - 18);
+        if(i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.stroke();
 
-        // 绘制传感器数据图表
-        function drawSensorChart() {
-            try {
-                // 获取历史数据
-                const history = getSensorHistory();
-                const timestamps = [];
-                const temperatures = [];
-                const humidities = [];
-                
-                // 处理数据
-                if (history && history.length > 0) {
-                    history.forEach((item) => {
-                        if (item.timestamp !== undefined && item.temperature !== undefined && item.humidity !== undefined) {
-                            // 确保时间戳是数字类型
-                            const timestamp = typeof item.timestamp === 'string' ? parseInt(item.timestamp) : item.timestamp;
-                            const date = new Date(timestamp);
-                            const hours = date.getHours().toString().padStart(2, '0');
-                            const minutes = date.getMinutes().toString().padStart(2, '0');
-                            timestamps.push(`${hours}:${minutes}`);
-                            temperatures.push(item.temperature);
-                            humidities.push(item.humidity);
-                        }
-                    });
-                }
-                
-                // 销毁旧图表
-                if (sensorChart) {
-                    sensorChart.destroy();
-                }
-                
-                // 绘制图表
-                const ctx = document.getElementById('sensorChart').getContext('2d');
-                sensorChart = new Chart(ctx, {
-                    type: 'line',
-                    data: {
-                        labels: timestamps,
-                        datasets: [
-                            {
-                                label: '温度 (°C)',
-                                data: temperatures,
-                                borderColor: 'rgb(255, 99, 132)',
-                                backgroundColor: 'rgba(255, 99, 132, 0.2)',
-                                borderWidth: 2,
-                                tension: 0.8,
-                                pointRadius: 0,
-                                pointHoverRadius: 0
-                            },
-                            {
-                                label: '湿度 (%)',
-                                data: humidities,
-                                borderColor: 'rgb(54, 162, 235)',
-                                backgroundColor: 'rgba(54, 162, 235, 0.2)',
-                                borderWidth: 2,
-                                tension: 0.8,
-                                pointRadius: 0,
-                                pointHoverRadius: 0
-                            }
-                        ]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        scales: {
-                            x: {
-                                ticks: {
-                                    font: {
-                                        size: 9
-                                    },
-                                    maxRotation: 0,
-                                    minRotation: 0,
-                                    maxTicksLimit: 10
-                                }
-                            },
-                            y: {
-                                beginAtZero: false,
-                                ticks: {
-                                    font: {
-                                        size: 9
-                                    }
-                                }
-                            }
-                        },
-                        plugins: {
-                            title: {
-                                display: false
-                            },
-                            legend: {
-                                display: true,
-                                position: 'top',
-                                labels: {
-                                    font: {
-                                        size: 10
-                                    },
-                                    boxWidth: 10
-                                }
-                            },
-                            tooltip: {
-                                bodyFont: {
-                                    size: 10
-                                },
-                                titleFont: {
-                                    size: 11
-                                },
-                                mode: 'index',
-                                intersect: false,
-                                enabled: true
-                            }
-                        }
-                    }
-                });
-            } catch (error) {
-                console.error('绘制图表失败:', error);
-                // 销毁旧图表
-                if (sensorChart) {
-                    sensorChart.destroy();
-                }
-                // 显示错误信息
-                const ctx = document.getElementById('sensorChart').getContext('2d');
-                sensorChart = new Chart(ctx, {
-                    type: 'line',
-                    data: {
-                        labels: [],
-                        datasets: [
-                            {
-                                label: '温度 (°C)',
-                                data: [],
-                                borderColor: 'rgb(255, 99, 132)',
-                                backgroundColor: 'rgba(255, 99, 132, 0.2)',
-                                borderWidth: 2,
-                                tension: 0.4
-                            },
-                            {
-                                label: '湿度 (%)',
-                                data: [],
-                                borderColor: 'rgb(54, 162, 235)',
-                                backgroundColor: 'rgba(54, 162, 235, 0.2)',
-                                borderWidth: 2,
-                                tension: 0.4
-                            }
-                        ]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        scales: {
-                            y: {
-                                beginAtZero: false
-                            }
-                        },
-                        plugins: {
-                            title: {
-                                display: true,
-                                text: '温湿度变化趋势',
-                                font: {
-                                    size: 16
-                                }
-                            },
-                            legend: {
-                                display: true,
-                                position: 'top'
-                            },
-                            tooltip: {
-                                callbacks: {
-                                    afterTitle: function() {
-                                        return '历史数据获取失败，请稍后再试';
-                                    }
-                                }
-                            }
-                        }
-                    }
-                });
-            }
-        }
-        
-        // 页面加载完成后初始化
-        window.addEventListener('load', () => {
-            // 初始化Firebase
-            try {
-                firebase.initializeApp(firebaseConfig);
-                database = firebase.database();
-                console.log('Firebase initialized');
-            } catch (error) {
-                console.error('Failed to initialize Firebase:', error);
-            }
-            
-            // 从Firebase获取历史数据
-            getFromFirebase();
-            
-            // 实时监听Firebase数据变化
-            listenToFirebaseChanges();
-            
-            // 初始刷新数据
-            refreshData();
-    
-            // 绘制初始图表
-            drawSensorChart();
-        
-            // 每3分钟自动刷新数据（作为备份机制）
-            setInterval(() => {
-                console.log('自动刷新数据...');
-                refreshData();
-            }, 3 * 60 * 1000); // 3分钟
-        });
-        
-        // 获取传感器数据（手动触发）
-        function getSensorData() {
-            try {
-                console.log('手动获取温湿度数据...');
-                // 从Firebase获取最新数据
-                getFromFirebase();
-                
-                // 更新最后更新时间
-                const currentTime = new Date().toLocaleString();
-                document.getElementById('last-ping-time').textContent = currentTime;
-            } catch (error) {
-                console.error('获取温湿度数据失败:', error);
-                alert('获取温湿度数据失败: ' + error.message);
-            }
-        }
+      var last = s.vals[s.vals.length - 1];
+      var lx = w - 1;
+      var ly = h - 8 - ((last - s.min) / (s.max - s.min)) * (h - 18);
+      ctx.beginPath();
+      ctx.arc(lx, ly, 3, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
 
-    </script>
+    plot('temperature', '#00f0ff');
+    plot('humidity', '#4d8cff');
+  }
+
+  function fmtTime(ts){
+    var d = new Date(ts);
+    if(isNaN(d.getTime())) return '--';
+    var p = function(n){ return n < 10 ? '0' + n : '' + n; };
+    return p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+
+  function updateLive(){
+    var latest = history[history.length - 1];
+    if(!latest) return;
+    var t = document.getElementById('lv-temp');
+    var hu = document.getElementById('lv-hum');
+    var c = document.getElementById('lv-count');
+    var tm = document.getElementById('lv-time');
+    t.innerHTML = latest.temperature + '<small>°C</small>';
+    hu.innerHTML = latest.humidity + '<small>%</small>';
+    c.textContent = history.length;
+    tm.textContent = fmtTime(latest.timestamp);
+    drawSpark();
+  }
+
+  function normalize(raw){
+    var list = [];
+    Object.keys(raw || {}).forEach(function(k){
+      var it = raw[k];
+      if(!it) return;
+      var temp = it.temperature !== undefined ? it.temperature : it.temp;
+      var hum = it.humidity !== undefined ? it.humidity : it.humid;
+      var ts = it.timestamp !== undefined ? Number(it.timestamp) : Number(k);
+      if(temp === undefined || hum === undefined || isNaN(ts)) return;
+      list.push({ temperature: parseFloat(temp), humidity: parseFloat(hum), timestamp: ts });
+    });
+    list.sort(function(a, b){ return a.timestamp - b.timestamp; });
+    return list.slice(-40);
+  }
+
+  try{
+    if(window.firebase && !firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    if(window.firebase){
+      var db = firebase.database();
+      db.ref('sensor-data').limitToLast(40).on('value', function(snap){
+        history = normalize(snap.val());
+        updateLive();
+      }, function(err){
+        console.warn('Firebase 读取失败：', err && err.message);
+        var tm = document.getElementById('lv-time');
+        if(tm) tm.textContent = '设备离线';
+      });
+    }
+  }catch(err){
+    console.warn('Firebase 初始化失败：', err && err.message);
+  }
+
+  window.addEventListener('resize', function(){
+    clearTimeout(window.__sparkTimer);
+    window.__sparkTimer = setTimeout(drawSpark, 180);
+  });
+
+  setTimeout(drawSpark, 400);
+})();
+</script>
 </body>
 </html>
